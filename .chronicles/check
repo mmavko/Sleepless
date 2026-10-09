@@ -355,11 +355,16 @@ class Project:
                     add("E2", where, "path %s does not resolve" % tok)
 
     def check_entry(self, e, add):
-        # E2: pointers inside entries (all entries)
+        # Legacy entries are immutable history written before the checker existed:
+        # nothing in them can be fixed, so they raise nothing. (The cutover map,
+        # in a v2 entry, is still checked.)
+        if e.legacy:
+            return
+        # E2: pointers inside entries
         for i, slug, raw in self.pointers(e.text):
             if slug != e.slug and slug not in self.entries:
                 add("E2", "%s:%d" % (e.rel, i), "%s does not resolve" % raw)
-        # E4: relation targets (all entries)
+        # E4: relation targets
         for field in ("supersedes", "refines"):
             for i, t in e.targets(field):
                 where = "%s:%d" % (e.rel, i)

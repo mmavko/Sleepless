@@ -155,7 +155,7 @@ Warnings: W1 digest over 85% of budget; W2 entry over 500 words; W3 the text say
 something but has no `supersedes:`/`refines:`; W4 entries newer than `applied-through`; W5 an
 Open item over 30 days old; W6 a title under 6 words or over 160 characters.
 
-Entries before `since` in `config` are legacy: only E2 and E4 apply to them, and they need no
+Entries before `since` in `config` are legacy: they are history that cannot be fixed, so the check raises nothing on them and they need no
 fields. A cutover entry may hold lines `superseded: entries/A by entries/B`; the check reads
 each as `supersedes: A` on B.
 
