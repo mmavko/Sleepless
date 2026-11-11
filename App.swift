@@ -57,7 +57,7 @@ private let leaseRelativePath = "Library/Application Support/Sleepless/lease"
 // extend the lease, so every session would look idle. The `sleepless` CLI reads this same
 // UserDefaults key, which keeps the UI the single source of truth for the duration.
 private let idleKey = "idleTimeoutMinutes"
-private let idleChoices = [0, 10, 20, 60]
+private let idleChoices = [0, 20, 40, 60]
 
 // Low Power Mode as a stop condition, OFF by default. It is a user PREFERENCE ("save power"),
 // not a safety threshold — the battery floor is the safety threshold — and plenty of people
@@ -274,7 +274,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         batteryFloorPercent = min(max((UserDefaults.standard.object(forKey: floorKey) as? Int) ?? floorDefault, floorMin), floorMax)
         idleTimeoutMinutes = (UserDefaults.standard.object(forKey: idleKey) as? Int) ?? 0
-        if !idleChoices.contains(idleTimeoutMinutes) { idleTimeoutMinutes = 0 }
+        // A value saved by an older build (the choices were 10/20/60) snaps to the nearest
+        // offered one rather than to Off: the setting is a stop condition, and silently
+        // dropping it would leave the Mac awake longer than the person asked for.
+        if !idleChoices.contains(idleTimeoutMinutes) {
+            idleTimeoutMinutes = idleTimeoutMinutes > 0
+                ? idleChoices.dropFirst().min(by: { abs($0 - idleTimeoutMinutes) < abs($1 - idleTimeoutMinutes) })!
+                : 0
+        }
         stopOnLowPower = UserDefaults.standard.bool(forKey: stopOnLowPowerKey)
         createStatusItem()
         popover.behavior = .applicationDefined   // app-managed dismissal (no transient close/reopen flicker)

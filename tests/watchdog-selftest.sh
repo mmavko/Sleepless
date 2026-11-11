@@ -202,7 +202,7 @@ ttl_for_setting() {
   [ -n "$exp" ] && echo $(( exp - $(date +%s) )) || echo "none"
 }
 
-for pair in "10 600" "60 3600"; do
+for pair in "40 2400" "60 3600"; do
   set -- $pair
   got="$(ttl_for_setting "$1")"
   # Allow a second of slack for the clock ticking between write and read.
