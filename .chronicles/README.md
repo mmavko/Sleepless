@@ -1,5 +1,8 @@
-<!-- chronicles-version: 0.1.0 -->
+<!-- chronicles-version: 0.1.3 -->
 # Chronicles — the procedure
+
+Chronicles is a project-memory workflow for Claude Code: <https://github.com/mmavko/chronicles>.
+You do not need its plugin to work here; this file is the whole procedure.
 
 This folder is the project's memory, written and used by the agent. It holds **why** and
 **why-not**: what was decided, what was rejected and why, what is still open. Git holds the

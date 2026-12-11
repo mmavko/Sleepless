@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# chronicles-version: 0.1.0
+# chronicles-version: 0.1.3
 """chronicles-check: mechanical quality control for a project's .chronicles/ folder.
 
 Run from the project root. Python 3 standard library only.
@@ -23,7 +23,7 @@ import os
 import re
 import sys
 
-VERSION = "0.1.0"
+VERSION = "0.1.3"
 SUPPORTED_FORMATS = {"3"}
 DEFAULT_BUDGET = 3000
 KINDS = {"decision", "finding", "correction", "event"}
